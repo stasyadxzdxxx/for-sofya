@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Для Софы ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000;
+    color: #e85b65;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Первый экран */
+
+#intro h1 {
+    color: #e85b65;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: normal;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px rgba(235, 55, 75, 0.2);
+}
+
+#intro p {
+    color: #e85b65;
+    font-size: 18px;
+    margin-bottom: 35px;
+    opacity: 0.8;
+    text-shadow: 0 0 10px rgba(235, 55, 75, 0.15);
+}
+
+button {
+    background: transparent;
+    border: 1px solid rgba(232, 91, 101, 0.65);
+    border-radius: 30px;
+    color: #e85b65;
+    padding: 15px 28px;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(232, 91, 101, 0.12);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: rgba(232, 91, 101, 0.08);
+    box-shadow: 0 0 18px rgba(232, 91, 101, 0.25);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Экран с сердцем */
+
+#gift {
+    gap: 18px;
+}
+
+.heart-container {
+    position: relative;
+    width: min(78vw, 390px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.94);
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+/* Мягкое свечение за сердцем */
+
+.heart-container::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    background: rgba(220, 30, 50, 0.2);
+    filter: blur(65px);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.heart-container.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.heart-container.visible::before {
+    opacity: 1;
+}
+
+/* Изображение сердца */
+
+#heart {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+
+    /* Скрываем чёрный фон изображения
+       на чёрном фоне страницы */
+    mix-blend-mode: screen;
+
+    transform-origin: 50% 50%;
+}
+
+#heart.beating {
+    animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    12% {
+        transform: scale(1.055);
+    }
+
+    24% {
+        transform: scale(1);
+    }
+
+    38% {
+        transform: scale(1.035);
+    }
+
+    52% {
+        transform: scale(1);
+    }
+}
+
+/* Текст поздравления */
+
+.message {
+    width: 100%;
+    max-width: 550px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.message h2 {
+    color: #e85b65;
+    font-weight: normal;
+    font-size: clamp(25px, 6vw, 36px);
+    margin: 0 0 15px;
+
+    text-shadow:
+        0 0 7px rgba(255, 55, 75, 0.25),
+        0 0 17px rgba(255, 35, 55, 0.13);
+}
+
+.message p {
+    color: #e85b65;
+    font-size: clamp(16px, 4vw, 19px);
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.82;
+
+    text-shadow:
+        0 0 7px rgba(255, 55, 75, 0.2),
+        0 0 15px rgba(255, 35, 55, 0.1);
+}
+
+/* Небольшая адаптация для телефонов */
+
+@media (max-width: 480px) {
+    #gift {
+        gap: 12px;
+    }
+
+    .heart-container {
+        width: min(82vw, 340px);
+    }
+
+    .message p {
+        line-height: 1.5;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Первый экран -->
+
+<section class="screen active" id="intro">
+
+    <h1>Для Софы ❤️</h1>
+
+    <p>У меня для тебя кое-что есть...</p>
+
+    <button id="openButton">
+        Софа, нажми сюда
+    </button>
+
+</section>
+
+
+<!-- Второй экран -->
+
+<section class="screen" id="gift">
+
+    <div class="heart-container" id="heartContainer">
+
+        <img
+            id="heart"
+            src="./sofia_heart_art.png"
+            alt="Анатомическое сердце"
+        >
+
+    </div>
+
+    <div class="message" id="message">
+
+        <h2>С Новым годом, Софа ❤️</h2>
+
+        <p>
+            Пусть в новом году будет больше счастливых
+            моментов, искренних улыбок и всего того,
+            что делает тебя счастливой.
+            <br><br>
+            Спасибо, что ты есть.
+        </p>
+
+    </div>
+
+</section>
+
+
+<script>
+
+const intro = document.getElementById("intro");
+const gift = document.getElementById("gift");
+
+const button = document.getElementById("openButton");
+
+const heart = document.getElementById("heart");
+const heartContainer =
+    document.getElementById("heartContainer");
+
+const message = document.getElementById("message");
+
+let started = false;
+
+
+button.addEventListener("click", () => {
+
+    if (started) return;
+
+    started = true;
+
+    intro.classList.remove("active");
+    gift.classList.add("active");
+
+
+    // Появление сердца
+
+    setTimeout(() => {
+        heartContainer.classList.add("visible");
+    }, 500);
+
+
+    // Начало сердцебиения
+
+    setTimeout(() => {
+        heart.classList.add("beating");
+    }, 2500);
+
+
+    // Появление поздравления
+
+    setTimeout(() => {
+        message.classList.add("visible");
+    }, 3500);
+
+});
+
+
+// Проверка загрузки изображения
+
+heart.addEventListener("error", () => {
+
+    console.error(
+        "Не удалось загрузить изображение сердца!"
+    );
+
+});
+
+</script>
+
+</body>
+</html>
